@@ -75,3 +75,35 @@ async function submitAssessment() {
 }
 
 loadQuestions();
+async function submitAssessment() {
+
+    const structured = {
+        little_interest: 2,
+        feeling_down: 3,
+        sleep_issues: 1,
+        low_energy: 2,
+        low_self_worth: 1
+    };
+
+    const reflection = document.getElementById("reflection").value;
+
+    const response = await fetch("http://127.0.0.1:8000/assess/", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            structured_answers: structured,
+            reflection_text: reflection
+        })
+    });
+
+    const data = await response.json();
+
+    document.getElementById("result").innerHTML = `
+        <h2>Combined Risk: ${data["Combined Risk Score (%)"]}%</h2>
+        <h3>Severity: ${data["Structured Severity"]}</h3>
+        <p><strong>Primary Emotion:</strong> ${data["AI Primary Emotion"]}</p>
+        <p><strong>Burnout Probability:</strong> ${data["Burnout Probability (%)"]}%</p>
+        <p><strong>Explanation:</strong> ${data["AI Explanation"]}</p>
+        <ul>${data["Personalized Plan"].map(s => `<li>${s}</li>`).join("")}</ul>
+    `;
+}

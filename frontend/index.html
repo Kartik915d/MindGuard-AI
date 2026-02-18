@@ -2,22 +2,43 @@
 <html>
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MindGuard AI</title>
 <link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
 
+<div class="background-overlay"></div>
+
 <div class="container">
 
-    <h1>MindGuard AI</h1>
-    <p class="subtitle">
-        A gentle mental health screening tool.<br>
-        Please answer honestly. This is a safe space.
-    </p>
+    <div class="header">
+        <h1>🧠 MindGuard AI</h1>
+        <p class="subtitle">
+            A gentle emotional wellness screening experience.<br>
+            Take your time. There is no judgment here.
+        </p>
+    </div>
 
-    <div id="questions"></div>
+    <div class="card">
 
-    <div id="result" class="result-box"></div>
+        <div id="questions" class="question-section">
+            <!-- Questions will load here -->
+        </div>
+
+        <div id="reflection-section" class="reflection-section">
+            <label for="reflection">Would you like to share how you've been feeling this week?</label>
+            <textarea id="reflection" placeholder="You can write freely here..."></textarea>
+        </div>
+
+        <button class="primary-btn" onclick="submitAssessment()">
+            Generate My Wellness Report
+        </button>
+
+    </div>
+
+    <div id="result" class="result-box hidden"></div>
 
 </div>
 
